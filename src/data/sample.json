@@ -1,0 +1,38 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Product A",
+      "description": "Description for Product A",
+      "price": 29.99,
+      "category": "Category 1",
+      "image": "images/product-a.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Product B",
+      "description": "Description for Product B",
+      "price": 39.99,
+      "category": "Category 2",
+      "image": "images/product-b.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Product C",
+      "description": "Description for Product C",
+      "price": 49.99,
+      "category": "Category 1",
+      "image": "images/product-c.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Category 1"
+    },
+    {
+      "id": 2,
+      "name": "Category 2"
+    }
+  ]
+}

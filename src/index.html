@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta.title">Tassac - Soluciones de exportación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html"><img src="assets/logo.svg" class="my-svg-white" alt="Tassac"></a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" data-i18n="nav.home" class="active">Inicio</a>
+                <a href="productos.html" data-i18n="nav.products">Productos</a>
+                <a href="nosotros.html" data-i18n="nav.about">Nosotros</a>
+                <a href="contacto.html" data-i18n="nav.contact">Contacto</a>
+            </nav>
+
+            <div class="header-actions">
+                <label class="sr-only" id="langLabel">Idioma</label>
+
+                <div class="lang-switch" aria-haspopup="listbox" aria-labelledby="langLabel">
+                  <button id="langBtn" class="lang-btn" aria-expanded="false" aria-label="Seleccionar idioma">
+                    <span class="lang-code">ES</span>
+                    <svg class="lang-arrow" width="12" height="12" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill="currentColor" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.06 0L5.25 8.27a.75.75 0 01-.02-1.06z"/>
+                    </svg>
+                  </button>
+
+                  <ul id="langList" class="lang-list" role="listbox" tabindex="-1" aria-hidden="true">
+                    <li role="option" class="lang-item" data-lang="es" aria-selected="true">Español</li>
+                    <li role="option" class="lang-item" data-lang="en" aria-selected="false">English</li>
+                    <li role="option" class="lang-item" data-lang="pt" aria-selected="false">Português</li>
+                  </ul>
+                </div>
+
+                <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner container">
+            <h1 data-i18n="hero.title">Importaciones confiables para tu negocio</h1>
+            <p data-i18n="hero.subtitle">Soluciones logísticas, productos y servicio al cliente para toda la cadena de importación.</p>
+            <a class="btn primary" href="productos.html" data-i18n="btn.view_products">Ver productos</a>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="productos-preview" class="products">
+            <h2 data-i18n="products.title">Nuestros productos</h2>
+            <div class="product-grid">
+                <article class="card">
+                    <div class="card-img" style="background-image:url('assets/prod1.jpg')"></div>
+                    <h3 data-i18n="prod.a">Producto A</h3>
+                    <p data-i18n="prod.a.desc">Descripción breve del producto.</p>
+                </article>
+                <article class="card">
+                    <div class="card-img" style="background-image:url('assets/prod2.jpg')"></div>
+                    <h3 data-i18n="prod.b">Producto B</h3>
+                    <p data-i18n="prod.b.desc">Descripción breve del producto.</p>
+                </article>
+                <article class="card">
+                    <div class="card-img" style="background-image:url('assets/prod3.jpg')"></div>
+                    <h3 data-i18n="prod.c">Producto C</h3>
+                    <p data-i18n="prod.c.desc">Descripción breve del producto.</p>
+                </article>
+            </div>
+            <p style="margin-top:12px;"><a href="productos.html" class="btn" data-i18n="btn.view_more">Ver más</a></p>
+        </section>
+
+        <section id="nosotros-preview" class="about">
+            <h2 data-i18n="about.title">Quiénes somos</h2>
+            <p data-i18n="about.text">Empresa dedicada a la importación y distribución con experiencia en logística internacional.</p>
+            <p><a href="nosotros.html" class="btn" data-i18n="btn.learn_more">Leer más</a></p>
+        </section>
+    </main>
+
+    <footer id="contacto" class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <img src="assets/logo.png" alt="Tassac" class="footer-logo my-svg-black">
+                <p data-i18n="footer.info">Dirección · Teléfono · Email</p>
+            </div>
+            <div>
+                <h4 data-i18n="footer.links">Enlaces</h4>
+                <a href="index.html" data-i18n="nav.home">Inicio</a><br>
+                <a href="productos.html" data-i18n="nav.products">Productos</a><br>
+                <a href="nosotros.html" data-i18n="nav.about">Nosotros</a>
+            </div>
+            <div>
+                <h4 data-i18n="footer.contact">Contacto</h4>
+                <p data-i18n="contact.email">Email: contacto@tassac.test</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">© <span id="year"></span> Tassac Import</div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

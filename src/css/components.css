@@ -1,0 +1,297 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #45a049;
+}
+
+.card {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 10px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.navbar {
+    background-color: #333;
+    overflow: hidden;
+}
+
+.navbar a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* pequeños estilos de componentes */
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.site-header .logo img{display:block}
+.main-nav a{transition:color .15s}
+
+/* language selector */
+.header-actions{display:flex;align-items:center;gap:10px}
+.lang-select{padding:6px 8px;border-radius:6px;border:1px solid rgba(16,24,40,0.06);background:white;font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* estilos para mostrar solo la flecha del dropdown */
+.lang-select{
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+  width:36px;                 /* solo espacio para la flecha */
+  height:36px;
+  padding:6px;
+  color:transparent;          /* oculta el texto visualmente */
+  text-indent:9999px;         /* evita que el texto sea visible */
+  white-space:nowrap;
+  cursor:pointer;
+
+  /* flecha SVG inline (usa el color --accent) */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%230a57a0'><path d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.06 0L5.25 8.27a.75.75 0 01-.02-1.06z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px;
+  border:1px solid rgba(16,24,40,0.06);
+  border-radius:6px;
+  transition: width .18s ease, color .18s ease, padding .18s ease, background-position .18s ease, box-shadow .18s ease;
+  overflow:hidden;
+}
+
+/* al recibir foco o hover se expande para mostrar el idioma (mejor accesibilidad) */
+.lang-select:focus,
+.lang-select:hover{
+  width:150px;
+  color:var(--text);
+  text-indent:0;
+  padding-left:10px;
+  background-position: calc(100% - 12px) center;
+  outline:none;
+  box-shadow: 0 0 0 4px rgba(10,87,160,0.08);
+}
+
+/* evita que las opciones se muestren truncadas en algunos navegadores */
+.lang-select option{color:var(--text)}
+
+/* Switcher de idioma */
+.lang-switch{position:relative;display:inline-block}
+.lang-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  width:56px;height:36px;padding:6px 8px;border-radius:8px;
+  border:1px solid rgba(16,24,40,0.06);background:white;color:var(--text);
+  font-weight:700;cursor:pointer;
+  transition:width .18s ease, box-shadow .12s ease, transform .12s ease;
+  justify-content:center;
+}
+.lang-code{font-size:13px;letter-spacing:0.6px}
+.lang-arrow{color:var(--accent);transition:transform .18s ease;opacity:0.95}
+
+/* lista desplegable */
+.lang-list{
+  position:absolute;right:0;top:44px;min-width:180px;
+  margin:8px 0;padding:6px;border-radius:8px;background:white;
+  box-shadow:0 10px 30px rgba(8,20,48,0.12);list-style:none;
+  display:none;z-index:60;
+}
+.lang-list[aria-hidden="false"], .lang-list.open{display:block}
+.lang-item{
+  padding:10px 12px;border-radius:6px;color:var(--text);cursor:pointer;font-weight:600;
+}
+.lang-item:hover{background:rgba(10,87,160,0.06);color:var(--accent)}
+
+/* estado abierto: rotar flecha y foco visual */
+.lang-switch.open .lang-arrow{transform:rotate(180deg)}
+.lang-switch.open .lang-btn{box-shadow:0 6px 18px rgba(8,20,48,0.08)}
+
+/* mantener accesibilidad visual en pequeños dispositivos */
+@media (max-width:700px){
+  .lang-btn{width:48px}
+}
+
+/* Header actions & language switch: responsive placement */
+.header-actions{display:flex;align-items:center;gap:10px}
+@media (max-width:700px){
+  .header-actions{gap:8px}
+  /* ensure lang-switch doesn't overlap nav menu */
+  .lang-switch{position:relative;z-index:70}
+  .lang-list{right:0;left:auto;top:44px;min-width:160px}
+}
+
+/* Contact form layout and inputs */
+.contact-section{padding:42px 0}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 520px;
+  gap:28px;
+  align-items:start;
+}
+.contact-info{
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.55));
+  padding:28px;border-radius:10px;
+  box-shadow:0 8px 30px rgba(8,20,48,0.06);
+  color:var(--text);
+}
+.contact-info h1{margin:0 0 12px;font-size:28px}
+.contact-info p{margin:0 0 16px;color:var(--muted);line-height:1.5}
+.contact-phones p, .contact-email p{margin:6px 0;font-weight:600}
+
+/* Form container */
+.contact-form-wrap{
+  display:flex;flex-direction:column;justify-content:flex-start;
+}
+.contact-form{
+  background:white;padding:22px;border-radius:10px;
+  box-shadow:0 10px 30px rgba(8,20,48,0.06);
+  border:1px solid rgba(16,24,40,0.04);
+}
+.form-row{margin-bottom:14px;display:flex;flex-direction:column}
+.form-row label{font-weight:700;margin-bottom:8px;font-size:13px;color:var(--text)}
+.form-input, .form-textarea{
+  font-family:inherit;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid #e6e9ee;
+  background:#fcfdff;transition:box-shadow .15s ease, border-color .15s ease, transform .06s;
+  outline:none;color:var(--text);
+  box-shadow: 0 2px 6px rgba(8,20,48,0.03);
+  width:100%;
+  box-sizing:border-box;
+}
+.form-textarea{min-height:120px;resize:vertical}
+.form-input:focus, .form-textarea:focus{
+  border-color:var(--accent);box-shadow:0 8px 30px rgba(10,87,160,0.08);
+  transform:translateY(-1px);
+}
+
+/* actions */
+.form-actions{display:flex;justify-content:flex-end}
+.form-submit{
+  padding:10px 18px;border-radius:10px;border:0;font-weight:800;
+  background:var(--accent-2);color:white;cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,138,0,0.16);
+}
+.form-submit:hover{filter:brightness(.98);transform:translateY(-1px)}
+
+/* Responsive */
+@media (max-width:980px){
+  .contact-grid{grid-template-columns:1fr 420px}
+}
+@media (max-width:760px){
+  .contact-grid{grid-template-columns:1fr;gap:18px}
+  .contact-info{order:1}
+  .contact-form-wrap{order:2}
+  .form-actions{justify-content:stretch}
+  .form-submit{width:100%}
+}
+@media (max-width:420px){
+  .card h3{font-size:15px}
+  .card p{font-size:13px}
+}
+
+/* Improve touch targets for footer links on small screens */
+.footer-grid a{display:inline-block;padding:6px 0}
+
+/* Minor: make nav links wider on small devices for easier tapping */
+@media (max-width:900px){
+  .main-nav a{padding:10px 14px;border-radius:8px}
+}
+
+/* WhatsApp floating button */
+.whatsapp-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(180deg,#25D366,#1EBE57);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(37,211,102,0.16);
+  z-index: 140;
+  transition: transform .14s ease, box-shadow .14s ease, opacity .12s ease;
+}
+.whatsapp-btn a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: white;
+  text-decoration: none;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.whatsapp-btn:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(37,211,102,0.22); }
+
+/* accessible label shown on hover for larger screens */
+.whatsapp-btn .wa-label {
+  display: none;
+  position: absolute;
+  right: 74px;
+  bottom: 24px;
+  background: #0b213b;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight:700;
+  font-size:13px;
+  box-shadow: 0 8px 24px rgba(8,20,48,0.12);
+  white-space: nowrap;
+}
+@media (min-width:900px){
+  .whatsapp-btn:hover .wa-label { display: block; }
+}
+
+/* hide on very small screens if desired (optional) */
+@media (max-width:360px){
+  .whatsapp-btn{width:48px;height:48px;right:12px;bottom:12px}
+}
+
+.my-svg-white {
+    background-color: white;
+}
+.my-svg-black {
+    background-color: black;
+}
